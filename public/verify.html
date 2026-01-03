@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SigVer | Premium Signature Verification</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">SigVer</div>
+        <div class="nav-links">
+            <a href="/verify" class="active">Verify Signature</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Secure. Fast. <br><span>Intelligent Verification.</span></h1>
+            <p>Advanced AI-powered signature verification system ensuring authenticity in seconds. Upload your document
+                and let our deep learning models handle the rest.</p>
+            <a href="#verify" class="btn btn-primary">Start Verification</a>
+            <a href="/about" class="btn btn-outline">Learn More</a>
+        </div>
+    </section>
+
+    <section id="verify" class="verification-section">
+        <div class="upload-card">
+            <h2>Verify Signature</h2>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">Upload an image (PNG, JPG) to analyze.</p>
+
+            <div class="upload-grid">
+                <!-- Reference Signature -->
+                <div class="upload-column">
+                    <h3>1. Reference Signature</h3>
+                    <p class="subtitle">Upload the original, authentic signature.</p>
+                    <div class="drop-zone" id="drop-zone-ref">
+                        <i class="fas fa-file-contract icon-upload"></i>
+                        <p>Drag & Drop <strong>Reference</strong></p>
+                        <input type="file" id="file-input-ref" hidden accept="image/*">
+                    </div>
+                    <div class="preview-box" id="preview-container-ref">
+                        <img id="preview-image-ref" src="" alt="Reference Preview">
+                        <div class="file-name" id="file-name-ref"></div>
+                        <button class="btn-remove" id="remove-ref"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>
+
+                <!-- Comparison Signature -->
+                <div class="upload-column">
+                    <h3>2. To Verify</h3>
+                    <p class="subtitle">Upload the signature you want to check.</p>
+                    <div class="drop-zone" id="drop-zone-cur">
+                        <i class="fas fa-search icon-upload"></i>
+                        <p>Drag & Drop <strong>To Verify</strong></p>
+                        <input type="file" id="file-input-cur" hidden accept="image/*">
+                    </div>
+                    <div class="preview-box" id="preview-container-cur">
+                        <img id="preview-image-cur" src="" alt="Current Preview">
+                        <div class="file-name" id="file-name-cur"></div>
+                        <button class="btn-remove" id="remove-cur"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <button id="verify-btn" class="btn btn-primary" style="width: 100%; margin-top: 2rem;">
+                Compare & Verify
+            </button>
+            <div id="debug-log"
+                style="margin-top: 1rem; color: #fbbf24; font-size: 0.8rem; font-family: monospace; display: none;">
+            </div>
+
+            <div id="result-container" class="result-card">
+                <!-- Result will be injected here -->
+            </div>
+        </div>
+    </section>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>

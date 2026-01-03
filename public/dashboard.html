@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | SigVer</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">SigVer</div>
+        <div class="nav-links">
+            <a href="/verify">Verify Signature</a>
+            <a href="/dashboard" class="active">Dashboard</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <!-- Stat Cards -->
+        <div class="stat-card">
+            <h3>Total Signatures Processed</h3>
+            <div class="value" id="total-processed">--</div>
+        </div>
+        <div class="stat-card">
+            <h3>Genuine Signatures</h3>
+            <div class="value" style="color: #4ade80;" id="valid-count">--</div>
+        </div>
+        <div class="stat-card">
+            <h3>Forged Signatures</h3>
+            <div class="value" style="color: #f87171;" id="fake-count">--</div>
+        </div>
+        <div class="stat-card">
+            <h3>Fraud Detection Rate</h3>
+            <div class="value" style="color: #fbbf24;" id="fraud-rate">--%</div>
+        </div>
+        <div class="stat-card">
+            <h3>System Accuracy</h3>
+            <div class="value" style="color: #6366f1;" id="accuracy">--%</div>
+        </div>
+        <div class="stat-card">
+            <h3>Last Verification</h3>
+            <div class="value" style="font-size: 1.5rem; margin-top: 0.5rem;" id="last-verification">--</div>
+        </div>
+
+        <!-- Charts -->
+        <div class="stat-card chart-container-large">
+            <h3>Verification Trends (Last 6 Months)</h3>
+            <canvas id="verificationChart"></canvas>
+        </div>
+    </div>
+
+    <!-- logic is inline below -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            let chartInstance = null;
+
+            // Function to fetch and update data
+            function fetchData() {
+                fetch('/api/dashboard-data')
+                    .then(response => response.json())
+                    .then(data => {
+                        // Update stats
+                        const m = data.metrics;
+                        document.getElementById('total-processed').textContent = m.totalProcessed;
+                        document.getElementById('valid-count').textContent = m.totalGenuine;
+                        document.getElementById('fake-count').textContent = m.totalForged;
+                        document.getElementById('fraud-rate').textContent = m.fraudRate + '%';
+                        document.getElementById('accuracy').textContent = m.accuracy + '%';
+                        document.getElementById('last-verification').textContent = m.lastVerification;
+
+                        // Initialize or Update Chart
+                        const ctx = document.getElementById('verificationChart').getContext('2d');
+
+                        if (chartInstance) {
+                            // Update existing chart
+                            chartInstance.data.datasets[0].data = data.validSignatures;
+                            chartInstance.data.datasets[1].data = data.fakeSignatures;
+                            chartInstance.update();
+                        } else {
+                            // Create new chart
+                            chartInstance = new Chart(ctx, {
+                                type: 'line',
+                                data: {
+                                    labels: data.labels,
+                                    datasets: [{
+                                        label: 'Valid Signatures',
+                                        data: data.validSignatures,
+                                        borderColor: '#4ade80',
+                                        tension: 0.4,
+                                        fill: true,
+                                        backgroundColor: 'rgba(74, 222, 128, 0.1)'
+                                    }, {
+                                        label: 'Fake Signatures',
+                                        data: data.fakeSignatures,
+                                        borderColor: '#f87171',
+                                        tension: 0.4,
+                                        fill: true,
+                                        backgroundColor: 'rgba(248, 113, 113, 0.1)'
+                                    }]
+                                },
+                                options: {
+                                    responsive: true,
+                                    maintainAspectRatio: false,
+                                    plugins: {
+                                        legend: {
+                                            labels: { color: '#94a3b8' }
+                                        }
+                                    },
+                                    scales: {
+                                        y: {
+                                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                                            ticks: { color: '#94a3b8' }
+                                        },
+                                        x: {
+                                            grid: { display: false },
+                                            ticks: { color: '#94a3b8' }
+                                        }
+                                    }
+                                }
+                            });
+                        }
+                    })
+                    .catch(err => console.error('Error fetching dashboard data:', err));
+            }
+
+            // Initial Fetch
+            fetchData();
+
+            // Poll every 3 seconds
+            setInterval(fetchData, 3000);
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SigVer | Premium Signature Verification</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">SigVer</div>
+        <div class="nav-links">
+            <a href="/verify" class="active">Verify Signature</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/login">Login</a>
+        </div>
+    </nav>
+
+    <section class="hero" style="min-height: 20vh; padding-top: 8rem; align-items: flex-start;">
+        <div class="hero-content">
+            <h1>About <br><span>SigVer</span></h1>
+            <p>We are pioneering the future of digital document security through advanced computer vision.</p>
+        </div>
+    </section>
+
+    <div class="login-container"
+        style="max-width: 800px; padding: 0 2rem 4rem 2rem; margin: -18rem auto 0 auto; position: relative; z-index: 2; justify-content: center; transform: translateX(0%);">
+        <div class="upload-card" style="text-align: left;">
+            <h3 style="margin-bottom: 1rem; color: var(--primary-color);">Our Mission</h3>
+            <p style="color: var(--text-muted); line-height: 1.6; margin-bottom: 2rem;">
+                SigVer uses advanced computer vision and structural analysis to detect forged signatures with high
+                accuracy.
+                Our goal is to provide a secure, fast, and reliable verification system for banks and legal entities.
+            </p>
+
+            <h3 style="margin-bottom: 1rem; color: var(--primary-color);">How the Technology Works</h3>
+            <ul style="color: var(--text-muted); line-height: 1.6; margin-bottom: 2rem; padding-left: 1.2rem;">
+                <li style="margin-bottom: 0.5rem;"><strong>Image Preprocessing:</strong> Signatures are converted to
+                    grayscale and binarized to remove noise using Otsu's thresholding.</li>
+                <li style="margin-bottom: 0.5rem;"><strong>Structural Similarity (SSIM):</strong> We calculate the
+                    Structural Similarity Index to measure the perceived quality and structural alignment between two
+                    images.</li>
+                <li><strong>Pixel Analysis (MSE):</strong> We measure the Mean Squared Error to detect subtle deviations
+                    in stroke thickness and placement.</li>
+            </ul>
+
+            <h3 style="margin-bottom: 1rem; color: var(--primary-color);">Verification Process</h3>
+            <div style="display: flex; gap: 2rem; flex-wrap: wrap; margin-bottom: 2.5rem;">
+                <div>
+                    <h4 style="color: #fff; margin-bottom: 0.5rem;">1. Upload</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Submit reference and suspect signatures.</p>
+                </div>
+                <div>
+                    <h4 style="color: #fff; margin-bottom: 0.5rem;">2. Analyze</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Algorithms scan for fraudulent patterns.</p>
+                </div>
+                <div>
+                    <h4 style="color: #fff; margin-bottom: 0.5rem;">3. Result</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Instant feedback on authenticity.</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem;">
+                <a href="/verify" class="btn btn-primary">Start Verification</a>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
